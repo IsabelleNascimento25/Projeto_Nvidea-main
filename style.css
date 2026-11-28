@@ -387,3 +387,23 @@ li:hover {
     .aba-explorador { padding: 12px 10px; font-size: 14px; }
     .titulo-resultados { align-items: flex-start; flex-direction: column; }
 }
+/* ORGANIZAÇÃO DOS BOTÕES DOS CARTÕES */
+.cartao-hardware {
+    display: flex;
+    flex-direction: column;
+}
+
+/* BOTÃO FAVORITAR */
+.botao-favorito {
+    order: 1;
+    align-self: flex-start;
+    margin-top: 14px;
+}
+
+/* LINK VER FONTE */
+.link-fonte {
+    order: 2;
+    display: block;
+    font-size: 11px;
+    margin-top: 8px;
+}
