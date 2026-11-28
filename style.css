@@ -183,3 +183,207 @@ li:hover {
         width: 100%;
     }
 }
+
+/* ################################################################################################################################# */
+/* EXPLORADOR DE PLACAS E JOGOS - mantém a identidade visual NVIDIA */
+.explorador {
+    background: #f4f5f2;
+    color: #1b1b1b;
+    padding: 65px max(5%, calc((100% - 1380px) / 2));
+    width: 100%;
+}
+.explorador-cabecalho { margin-bottom: 28px; }
+.selo-nvidia {
+    color: #5b8f00;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+.explorador-cabecalho h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 12px 0;
+}
+.explorador-cabecalho p { color: #555; line-height: 1.6; }
+.abas-explorador {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid #d5d8d0;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+.aba-explorador {
+    background: transparent;
+    border: 0;
+    padding: 15px 20px;
+    color: #444;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+}
+.aba-explorador.ativa {
+    color: #5b8f00;
+    border-bottom-color: #76B900;
+}
+.aba-explorador span {
+    background: #e4e9dc;
+    border-radius: 20px;
+    padding: 3px 8px;
+    margin-left: 5px;
+}
+.painel-explorador {
+    background: #fff;
+    border: 1px solid #dfe2da;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+.painel-explorador[hidden] { display: none; }
+.filtros-explorador {
+    display: grid;
+    grid-template-columns: minmax(180px, 1.4fr) minmax(160px, 1fr) minmax(120px, .7fr) minmax(130px, .8fr) auto;
+    gap: 14px;
+    align-items: end;
+}
+.filtros-explorador label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-weight: bold;
+    font-size: 15px;
+}
+.filtros-explorador select,
+.filtros-explorador input {
+    height: 48px;
+    width: 100%;
+    border: 1px solid #cfd3c8;
+    border-radius: 6px;
+    padding: 0 12px;
+    background: white;
+    font-size: 15px;
+    color: #222;
+}
+.botao-consultar {
+    height: 48px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 5px;
+    background: #76B900;
+    color: #101010;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.botao-consultar:hover { background: #8bd000; }
+.botao-consultar:disabled { opacity: .6; cursor: wait; }
+.mensagem-explorador {
+    margin: 18px 0;
+    min-height: 22px;
+    color: #555;
+    line-height: 1.5;
+}
+.mensagem-explorador.erro { color: #c62828; }
+.resumo-hardware {
+    margin: 12px 0 20px;
+    color: #3f3f3f;
+    line-height: 1.7;
+}
+.titulo-resultados {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 25px 0 18px;
+}
+.titulo-resultados h2 { font-size: 24px; }
+.titulo-resultados span { color: #666; font-size: 14px; }
+.grade-resultados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+.cartao-hardware {
+    border: 1px solid #dfe2da;
+    border-radius: 9px;
+    padding: 19px;
+    background: #fff;
+    min-width: 0;
+}
+.tipo-hardware {
+    color: #628f12;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: .8px;
+}
+.cartao-hardware h3 { font-size: 18px; margin: 9px 0; }
+.descricao-hardware {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.resultado-fps {
+    border-top: 1px solid #e5e5e5;
+    margin-top: 15px;
+    padding-top: 12px;
+}
+.fps-grande {
+    color: #5b8f00;
+    font-size: 29px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.benchmark-meta {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+    margin: 5px 0;
+}
+.origem-benchmark {
+    display: inline-block;
+    background: #edf4e3;
+    color: #4d7700;
+    border-radius: 3px;
+    padding: 5px 7px;
+    font-size: 11px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+.botao-favorito {
+    margin-top: 14px;
+    border: 1px solid #76B900;
+    color: #527f00;
+    background: white;
+    border-radius: 4px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.botao-favorito.salvo { background: #edf4e3; }
+.estado-vazio {
+    color: #666;
+    padding: 20px 0;
+}
+.link-fonte { color: #527f00; font-size: 13px; }
+.credito-benchmark {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 22px;
+}
+.credito-benchmark a { color: #527f00; font-weight: bold; }
+
+@media (max-width: 1000px) {
+    .filtros-explorador {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .botao-consultar { width: 100%; }
+}
+@media (max-width: 600px) {
+    .explorador { padding: 38px 16px; }
+    .painel-explorador { padding: 18px 14px; }
+    .filtros-explorador { grid-template-columns: 1fr; }
+    .abas-explorador { gap: 0; }
+    .aba-explorador { padding: 12px 10px; font-size: 14px; }
+    .titulo-resultados { align-items: flex-start; flex-direction: column; }
+}

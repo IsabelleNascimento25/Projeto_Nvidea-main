@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Document</title>
+    <title>NVIDIA | Jogos e placas de vídeo</title>
 </head>
 <body>
     <nav class="nav">
@@ -35,5 +35,108 @@
     <button class="botao_principal">Assista agora</button>
     </div>
     </div>
+
+    <section class="explorador" id="explorador">
+        <div class="explorador-cabecalho">
+            <span class="selo-nvidia">NVIDIA GEFORCE</span>
+            <h1>Encontre sua próxima placa de vídeo</h1>
+            <p>Consulte placas NVIDIA, jogos e resultados de desempenho em benchmarks publicados.</p>
+        </div>
+
+        <div class="abas-explorador" role="tablist" aria-label="Tipo de pesquisa">
+            <button class="aba-explorador ativa" id="abaGpu" type="button" role="tab" aria-selected="true">Pesquisar por placa</button>
+            <button class="aba-explorador" id="abaJogo" type="button" role="tab" aria-selected="false">Pesquisar por jogo</button>
+            <button class="aba-explorador" id="abaFavoritos" type="button" role="tab" aria-selected="false">♥ Favoritos <span id="contadorFavoritos">0</span></button>
+        </div>
+
+        <div class="painel-explorador" id="painelGpu">
+            <div class="filtros-explorador">
+                <label>Placa NVIDIA
+                    <select id="seletorGpu">
+                        <option value="">Carregando placas...</option>
+                    </select>
+                </label>
+                <label>Jogo
+                    <select id="seletorJogoGpu"></select>
+                </label>
+                <label>Resolução
+                    <select id="resGpu">
+                        <option value="1080p">1080p</option>
+                        <option value="1440p">1440p</option>
+                        <option value="4K">4K</option>
+                    </select>
+                </label>
+                <label>Qualidade
+                    <select id="qualGpu">
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option selected>High</option>
+                        <option>Ultra</option>
+                        <option>Cinematic</option>
+                        <option>Extreme</option>
+                        <option>Very High</option>
+                    </select>
+                </label>
+                <button class="botao-consultar" id="buscarGpu" type="button">Consultar jogos</button>
+            </div>
+            <p class="mensagem-explorador" id="msgGpu" aria-live="polite">Carregando dados de placas e benchmarks...</p>
+            <div class="resumo-hardware" id="resumoGpu"></div>
+            <div class="titulo-resultados">
+                <h2>Jogos disponíveis</h2>
+                <span id="totalGpu">10 jogos para consultar</span>
+            </div>
+            <div class="grade-resultados" id="listaGpu"></div>
+        </div>
+
+        <div class="painel-explorador" id="painelJogo" hidden>
+            <div class="filtros-explorador">
+                <label>Pesquisar jogo
+                    <input id="campoJogo" type="search" list="listaDezJogos" placeholder="Digite pelo menos 3 caracteres">
+                    <datalist id="listaDezJogos"></datalist>
+                </label>
+                <label>Resolução
+                    <select id="resJogo">
+                        <option value="1080p">1080p</option>
+                        <option value="1440p">1440p</option>
+                        <option value="4K">4K</option>
+                    </select>
+                </label>
+                <label>Qualidade
+                    <select id="qualJogo">
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option selected>High</option>
+                        <option>Ultra</option>
+                        <option>Cinematic</option>
+                        <option>Extreme</option>
+                        <option>Very High</option>
+                    </select>
+                </label>
+                <button class="botao-consultar" id="botaoJogo" type="button">Pesquisar placas</button>
+            </div>
+            <p class="mensagem-explorador" id="msgJogo" aria-live="polite">Digite o nome de um jogo para encontrar as placas com benchmark publicado.</p>
+            <div class="titulo-resultados">
+                <h2>Placas NVIDIA encontradas</h2>
+                <span id="totalJogo">Aguardando pesquisa</span>
+            </div>
+            <div class="grade-resultados" id="listaJogo"></div>
+        </div>
+
+        <div class="painel-explorador" id="painelFavoritos" hidden>
+            <div class="titulo-resultados">
+                <h2>Meus favoritos</h2>
+            </div>
+            <div class="grade-resultados" id="listaFavoritos"></div>
+        </div>
+<p class="credito-benchmark">
+    Dados de FPS: 
+    <a href="https://opengpubenchmarks.com/" target="_blank" rel="noopener">Open GPU Benchmarks</a>
+    e
+    <a href="https://github.com/emilioagustin83/pc-game-fps-dataset" target="_blank" rel="noopener">PCGameBenchmarks</a>.
+    Os resultados podem ser benchmarks medidos ou estimativas e dependem do jogo, placa de vídeo, resolução, qualidade gráfica, processador e configuração do teste. A ausência de um resultado não significa incompatibilidade.
+</p>
+    </section>
+    <script src="code.js"></script>
+
 </body>
 </html>
